@@ -1,18 +1,49 @@
-LAUNCHMATE AI — COMPLETE CLOUDFLARE PAGES PACKAGE
+LAUNCHMATE AI — COMPLETE STARTER SETUP
+======================================
 
-This package includes your homepage AND the dashboard page.
+IMPORTANT
+- This package keeps the existing static HTML/CSS design and Cloudflare Pages project.
+- Do not create a new Supabase project or Cloudflare Pages project.
+- The browser key below is the Supabase publishable/anon key only. NEVER use service_role or database passwords in browser files.
 
-IMPORTANT:
-1. Extract this ZIP on your computer.
-2. Open the extracted folder.
-3. Upload the CONTENTS of this folder as a new deployment to your existing Cloudflare Pages project named launchmateai.
-4. Ensure index.html and dashboard.html are both at the top level (not buried inside another folder).
-5. Wait for the Production deployment to finish successfully.
+1) SUPABASE DATABASE
+- Open your existing Supabase project > SQL Editor > New query.
+- Open supabase/schema.sql from this package, copy all SQL, paste, and Run.
+- This creates app tables in public and RLS policies. It does not drop your existing tables.
+- If you see an error, stop and share the exact error; do not repeatedly run partial SQL.
 
-Homepage:
-https://launchmateai.pages.dev/
+2) SUPABASE FRONTEND CONFIG
+- Open Project Settings > API. Copy Project URL and publishable key (or legacy anon key).
+- Edit supabase-config.js and replace the two placeholder strings. Do not use service_role.
+- In Authentication > URL Configuration, set Site URL to https://launchmateai.pages.dev and add https://launchmateai.pages.dev/** to Redirect URLs.
 
-Dashboard:
-https://launchmateai.pages.dev/dashboard.html
+3) CLOUDFLARE PAGES
+- Upload the CONTENTS of this folder (not the outer ZIP folder) to your existing Pages project if using Direct Upload.
+- If using Git integration, commit/push all files to the connected main branch instead. Do not create another project.
+- The functions/ directory must be at the project root so /api/ai is deployed as a Pages Function.
+- After deployment, test https://launchmateai.pages.dev/auth.html and https://launchmateai.pages.dev/dashboard.html.
 
-The dashboard is currently a visual prototype with sample data. It does not yet have real accounts, database storage, AI API integration, or billing.
+4) OPTIONAL AI PROVIDER (not configured yet)
+In Cloudflare Pages > Settings > Variables and Secrets, add these as encrypted secrets where applicable:
+- SUPABASE_URL = your Supabase Project URL
+- SUPABASE_ANON_KEY = your Supabase publishable/anon key
+- AI_API_URL = full OpenAI-compatible chat-completions endpoint URL
+- AI_API_KEY = your provider secret key
+- AI_MODEL = model identifier supported by your provider
+Then redeploy. Never put AI_API_KEY in supabase-config.js or any frontend file.
+AI features will show a clear configuration message until these are set. No AI provider/API key is assumed by this starter.
+
+5) CURRENT FUNCTIONAL SCOPE
+- Supabase email/password sign-up, sign-in, password reset request, sign-out.
+- Authenticated dashboard, inquiries create/list/delete, business knowledge create/list/delete.
+- AI reply/content generation via authenticated Cloudflare Pages Function; save generation history.
+- Basic counts and saved content history.
+
+6) NOT YET INCLUDED
+- Email sending, social media integrations, real subscription billing, payment processing, team seats, file uploads, advanced analytics, and automated messaging. Do not advertise these as available until implemented and tested.
+
+7) SECURITY / TESTING
+- Enable email confirmation in Supabase if desired. Test with a separate test account first.
+- RLS policies restrict each user's records to their own auth.uid().
+- AI requests require a valid Supabase session and provider credentials stay server-side.
+- Review AI output before sending to customers. Avoid storing sensitive customer data.

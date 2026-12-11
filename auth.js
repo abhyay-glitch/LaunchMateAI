@@ -1,0 +1,10 @@
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-config.js';
+const $=id=>document.getElementById(id);
+let mode='signin';
+const configured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_ANON_KEY.includes('YOUR_');
+let supabase=null; if(configured) supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+function setMode(next){mode=next;$('signinTab').classList.toggle('active',mode==='signin');$('signupTab').classList.toggle('active',mode==='signup');$('authSubmit').textContent=mode==='signin'?'Sign in →':'Create account →';$('password').autocomplete=mode==='signin'?'current-password':'new-password';$('authMessage').textContent='';}
+$('signinTab').onclick=()=>setMode('signin');$('signupTab').onclick=()=>setMode('signup');
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$('authMessage');msg.className='message';if(!configured){msg.textContent='Setup needed: add your Supabase URL and publishable key in supabase-config.js, then redeploy.';msg.classList.add('error');return;}const email=$('email').value.trim(),password=$('password').value; $('authSubmit').disabled=true;try{const result=mode==='signup'?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(mode==='signup'&&!result.data.session){msg.textContent='Account created. Check your email to confirm your address, then sign in.';}else location.href='dashboard.html';}catch(err){msg.textContent=err.message||'Unable to continue.';msg.classList.add('error');}finally{$('authSubmit').disabled=false;}});
+$('resetPassword').onclick=async()=>{const email=$('email').value.trim(),msg=$('authMessage');if(!email){msg.textContent='Enter your email address first.';msg.className='message error';return;}if(!configured){msg.textContent='Configure Supabase first.';msg.className='message error';return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/auth.html'});msg.textContent=error?error.message:'Password reset email requested. Check your inbox.';};
