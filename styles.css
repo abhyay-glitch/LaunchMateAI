@@ -218,3 +218,66 @@ h1 span, h2 span { color: var(--blue); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Accessibility/readability update — larger text across the homepage */
+.brand { font-size: 21px; }
+.nav-links { font-size: 15px; }
+.button { font-size: 16px; }
+.button-small { font-size: 14px; }
+.eyebrow { font-size: 13px; }
+.section-kicker { font-size: 12px; }
+.hero-description { font-size: 19px; line-height: 1.75; }
+.hero-proof { font-size: 13px; }
+.play-icon { font-size: 12px; }
+
+.window-top { font-size: 11px; }
+.window-avatar { font-size: 10px; }
+.dash-greeting small { font-size: 10px; }
+.dash-greeting h3 { font-size: 19px; }
+.today-pill { font-size: 10px; }
+.metric-card > span { font-size: 11px; }
+.metric-card strong { font-size: 29px; }
+.metric-card small { font-size: 10px; }
+.assistant-heading b { font-size: 11px; }
+.assistant-heading small { font-size: 10px; }
+.status-dot { font-size: 10px; }
+.customer-message small, .ai-response small { font-size: 9px; }
+.customer-message p, .ai-response p { font-size: 11px; }
+.response-footer, .dash-bottom { font-size: 10px; }
+.floating-note b { font-size: 12px; }
+.floating-note small { font-size: 10px; }
+
+.trust-inner > span { font-size: 11px; }
+.audience-list { font-size: 13px; }
+.section-heading p, .workflow-copy > p, .faq-grid .section-heading > p { font-size: 16px; }
+.feature-card h3 { font-size: 19px; }
+.feature-card p { font-size: 14px; }
+.feature-link { font-size: 12px; }
+.feature-card-cta a { font-size: 13px; }
+.fine-print, .pricing-note { font-size: 12px; }
+.text-link { font-size: 14px; }
+.step-number { font-size: 13px; }
+.step-item h3 { font-size: 18px; }
+.step-item p { font-size: 14px; }
+.popular-label { font-size: 10px; }
+.plan-label { font-size: 11px; }
+.plan-description { font-size: 13px; }
+.price small { font-size: 12px; }
+.price-card ul { font-size: 13px; }
+.faq-list summary { font-size: 15px; }
+.faq-list details p { font-size: 14px; }
+.cta-content p { font-size: 15px; }
+.cta-content small { font-size: 11px; }
+.footer-brand p, .footer-links { font-size: 13px; }
+.footer-links b { font-size: 13px; }
+.footer-bottom { font-size: 11px; }
+
+@media (max-width: 700px) {
+  .nav-links { font-size: 16px; }
+  .hero-description { font-size: 17px; }
+  .hero-proof { font-size: 12px; }
+  .section-heading p, .workflow-copy > p, .faq-grid .section-heading > p { font-size: 15px; }
+  .feature-card p { font-size: 14px; }
+  .step-item p, .faq-list details p { font-size: 14px; }
+}
