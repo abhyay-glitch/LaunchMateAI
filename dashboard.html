@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LaunchMate AI workspace dashboard preview.">
+  <title>Dashboard | LaunchMate AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="LaunchMate AI home">
+        <span class="brand-mark">✦</span><span>LaunchMate <b>AI</b></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-item" href="#inquiries"><span>▤</span> Inquiries <em>4</em></a>
+        <a class="nav-item" href="#reply"><span>✧</span> AI Reply Assistant</a>
+        <a class="nav-item" href="#content"><span>✎</span> Content Studio</a>
+        <a class="nav-item" href="#knowledge"><span>▣</span> Business Knowledge</a>
+        <a class="nav-item" href="#insights"><span>⌁</span> Insights</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card">
+          <span class="plan-tag">YOUR PLAN</span>
+          <strong>Free plan</strong>
+          <p>Explore your LaunchMate workspace.</p>
+          <a href="index.html#pricing">View plans →</a>
+        </div>
+        <a class="nav-item" href="index.html"><span>↗</span> Back to website</a>
+        <div class="profile">
+          <div class="avatar">LM</div>
+          <div><strong>My workspace</strong><small>Demo account</small></div>
+          <span class="more">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="overview">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions"><span class="demo-label">DEMO PREVIEW</span><button class="icon-button" aria-label="Notifications">♧</button><div class="avatar small-avatar">LM</div></div>
+      </header>
+
+      <section class="page-content">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR WORKSPACE</p><h1>Good things are in motion.</h1><p class="welcome-copy">Here's a simple overview of your business activity.</p></div>
+          <button class="date-button">Today <span>⌄</span></button>
+        </div>
+
+        <div class="notice"><span>ⓘ</span><p><strong>You're viewing a demo dashboard.</strong> The numbers and activities below are sample data. Your account, AI tools, and saved records are not connected yet.</p></div>
+
+        <section class="metrics-grid" aria-label="Workspace summary">
+          <article class="metric-card"><div class="metric-top"><span>Open inquiries</span><span class="metric-icon blue">▤</span></div><strong>24</strong><small><i class="green-dot"></i> 6 may need a reply</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Replies drafted</span><span class="metric-icon purple">✧</span></div><strong>18</strong><small>Sample activity this week</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Content ideas</span><span class="metric-icon orange">✎</span></div><strong>12</strong><small>Ideas in your content studio</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Knowledge notes</span><span class="metric-icon green">▣</span></div><strong>8</strong><small>Saved demo notes</small></article>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel inquiry-panel" id="inquiries">
+            <div class="panel-heading"><div><h2>Recent inquiries</h2><p>Keep track of customer questions.</p></div><a href="#inquiries">View all →</a></div>
+            <div class="inquiry-list">
+              <article class="inquiry"><div class="customer-avatar peach">JD</div><div class="inquiry-main"><strong>Jamie D.</strong><p>Is this item available in medium?</p><small>Product availability · 12 min ago</small></div><span class="status needs-reply">Needs reply</span></article>
+              <article class="inquiry"><div class="customer-avatar lavender">MR</div><div class="inquiry-main"><strong>Maria R.</strong><p>How long does delivery usually take?</p><small>Shipping · 38 min ago</small></div><span class="status waiting">Waiting</span></article>
+              <article class="inquiry"><div class="customer-avatar mint">AL</div><div class="inquiry-main"><strong>Alex L.</strong><p>Do you offer a bundle price?</p><small>Pricing · 1 hour ago</small></div><span class="status needs-reply">Needs reply</span></article>
+            </div>
+            <p class="sample-note">Sample inquiries for layout preview only.</p>
+          </section>
+
+          <section class="panel assistant-panel" id="reply">
+            <div class="panel-heading"><div><h2>AI Reply Assistant</h2><p>Prepare a helpful response.</p></div><span class="sparkle">✧</span></div>
+            <label for="customerQuestion">CUSTOMER QUESTION</label>
+            <textarea id="customerQuestion" rows="3" placeholder="Example: Is this item available in medium?"></textarea>
+            <label for="replyTone">REPLY STYLE</label>
+            <select id="replyTone"><option>Friendly and professional</option><option>Short and direct</option><option>Warm and helpful</option></select>
+            <button class="primary-button" id="draftButton">Draft a sample reply <span>→</span></button>
+            <div class="reply-output" id="replyOutput" aria-live="polite">Your sample response will appear here. This preview does not call an AI service yet.</div>
+            <p class="sample-note">Demo only · Review every response before sending.</p>
+          </section>
+        </div>
+
+        <section class="quick-tools" id="content">
+          <div class="panel-heading"><div><h2>Quick tools</h2><p>Start with a task for your business.</p></div></div>
+          <div class="tools-grid">
+            <a class="tool-card" href="#reply"><span class="tool-icon blue">✧</span><span><strong>Draft a customer reply</strong><small>Turn a question into a response draft.</small></span><b>→</b></a>
+            <a class="tool-card" href="#content"><span class="tool-icon purple">✎</span><span><strong>Plan a content idea</strong><small>Organize a post or campaign idea.</small></span><b>→</b></a>
+            <a class="tool-card" href="#knowledge"><span class="tool-icon green">▣</span><span><strong>Add business information</strong><small>Keep useful details in one place.</small></span><b>→</b></a>
+          </div>
+        </section>
+        <div class="footer-note" id="knowledge">LaunchMate AI · Dashboard preview · <a href="index.html">Return to homepage</a></div>
+      </section>
+    </main>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
