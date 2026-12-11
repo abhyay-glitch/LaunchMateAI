@@ -75,5 +75,6 @@ Official guide: https://developers.cloudflare.com/pages/get-started/
 - Never put an AI provider API key in frontend code.
 - Do not store passwords yourself; use a trusted authentication provider.
 - Enable row-level security for customer data.
+Testing Cloudflare GitHub integration.
 - Use fictional sample customer data while developing.
 - Ask for explicit permission before connecting social media accounts or importing messages.
