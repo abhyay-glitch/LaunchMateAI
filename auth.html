@@ -1,1 +1,48 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | LaunchMate AI</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="app.css"></head><body class="app-page"><main class="auth-wrap"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>LaunchMate <strong>AI</strong></span></a><section class="auth-card"><p class="eyebrow">YOUR WORKSPACE</p><h1>Welcome to LaunchMate AI</h1><p class="muted">Sign in or create your account to continue.</p><div class="tabs"><button id="signinTab" class="tab active" type="button">Sign in</button><button id="signupTab" class="tab" type="button">Create account</button></div><form id="authForm"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"><label for="password">Password</label><input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"><button class="primary-button full" id="authSubmit">Sign in →</button></form><button id="resetPassword" class="text-button" type="button">Forgot password?</button><p id="authMessage" class="message" role="status"></p><p class="fine-print">By continuing, you agree to use LaunchMate responsibly. Verify your email if confirmation is enabled in Supabase.</p></section></main><script type="module" src="auth.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sign in | LaunchMate AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app-page">
+  <main class="auth-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>LaunchMate <strong>AI</strong></span></a>
+
+    <section class="auth-card">
+      <p class="eyebrow">YOUR WORKSPACE</p>
+      <h1 id="authHeading">Welcome to LaunchMate AI</h1>
+      <p class="muted" id="authIntro">Sign in or create your account to continue.</p>
+
+      <div class="tabs" id="tabs">
+        <button id="signinTab" class="tab active" type="button">Sign in</button>
+        <button id="signupTab" class="tab" type="button">Create account</button>
+      </div>
+
+      <form id="authForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+
+        <label for="password">Password</label>
+        <input id="password" type="password" minlength="8" maxlength="72" autocomplete="current-password" required placeholder="At least 8 characters">
+
+        <button class="primary-button full" id="authSubmit" type="submit">Sign in →</button>
+      </form>
+
+      <form id="updateForm" class="hidden">
+        <label for="newPassword">New password</label>
+        <input id="newPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required placeholder="At least 8 characters">
+        <button class="primary-button full" id="updateSubmit" type="submit">Save new password →</button>
+      </form>
+
+      <button id="resetPassword" class="text-button" type="button">Forgot password?</button>
+      <p id="authMessage" class="message" role="status" aria-live="polite"></p>
+      <p class="fine-print">By continuing, you agree to use LaunchMate responsibly. Check your inbox to confirm your email address when prompted.</p>
+    </section>
+  </main>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>
