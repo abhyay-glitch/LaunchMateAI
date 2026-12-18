@@ -21,7 +21,8 @@ function friendly(err) {
   if (/email not confirmed/i.test(text)) return 'Please confirm your email address first. Check your inbox.';
   if (/rate limit|too many/i.test(text)) return 'Too many attempts. Please wait a few minutes and try again.';
   if (/password/i.test(text) && /6|8|least/i.test(text)) return 'Password must be at least 8 characters.';
-  return 'Something went wrong. Please try again.';
+  console.error('Auth error:', err);
+  return text || 'Something went wrong. Please try again.';
 }
 
 function setMode(next) {
